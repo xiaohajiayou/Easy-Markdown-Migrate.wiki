@@ -1,67 +1,82 @@
-1\. Configuration Document  
-==========================
+Configuration Document
+======================
 
-Install the plugin through the [Plugin Marketplace](https://marketplace.visualstudio.com/vscode) or by searching within VSCode to use all local management features.     
-![alt text](images/image.png)    
-If you need to use image bed upload, you need to complete the relevant image bed configuration.  
+You can use all local features by installing the plugin through searching within VSCode.
 
-1.1. Image Bed Configuration  
+![alt text](https://s2.loli.net/2024/12/11/vogf3ksj7l6DH1e.png)  
+
+If you need to use an image hosting service, you must complete the relevant image bed configuration.
+
+1.1. Image Bed Configuration
 ----------------------------
 
-The plugin's upload functionality mainly relies on [PicGo](https://github.com/PicGo/PicGo-Core). Since the plugin integrates the necessary dependencies, you do not need to download PicGo; you just need to configure the image bed information. According to its [official documentation](https://picgo.github.io/PicGo-Core-Doc/zh/guide/config.html target=), the plugin needs to generate the configuration item `picBed`, for example, the specific GitHub configuration is as follows:  
+The plugin's upload function mainly relies on [PicGo](https://github.com/PicGo/PicGo-Core). Since the plugin integrates the necessary dependencies, you don't need to download PicGo; you just need to configure the image bed information. According to its [official documentation](https://picgo.github.io/PicGo-Core-Doc/zh/guide/config.html#%E9%BB%98%E8%AE%A4%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6), the plugin requires generating a configuration item `picBed`. For example, the specific configuration for GitHub is as follows:
 
 ```json
-
-    {
-      "picBed": {
-        "uploader": "github", // Represents the current default image bed as SM.MS,
-        "github": {
-          "repo": "", // Repository name, format is username/reponame
-          "token": "", // GitHub token
-          "path": "", // Custom storage path, such as img/
-          "customUrl": "", // Custom domain name, note to add http:// or https://
-          "branch": "" // Branch name, default is main
-        }
-      },
-      "picgoPlugins": {} // Reserved for plugins
+{
+  "picBed": {
+    "uploader": "github", // 代表当前的默认上传图床为 SM.MS,
+    "github": {
+      "repo": "", // 仓库名，格式是username/reponame
+      "token": "", // github token
+      "path": "", // 自定义存储路径，比如img/
+      "customUrl": "", // 自定义域名，注意要加http://或者https://
+      "branch": "" // 分支名，默认是main
     }
+  },
+  "picgoPlugins": {} // 为插件预留
+}
+
 ```
 
-### 1.1.1. GitHub Image Bed  
+Note: GitHub image beds are unstable in mainland China, while SM.MS can be accessed in China. (Currently, only GitHub and SM.MS image beds are supported, and other image beds are being adapted quickly. If you have any needs, please raise an issue! Please give me a star and follow to stay updated~)
 
-To activate the GitHub image bed in the plugin, the specific process is as follows:  
+### 1.1.2. SMMS Image Bed
 
-**1.** First, you need to have a GitHub account. Registering for GitHub should be self-explanatory.  
+**1.** Register for SMMS  
+Go to the official website, register and log in to [SMMS](https://sm.ms/home/apitoken), and obtain the token value in the background.
 
-**2.** Create a new repository  
+**2.** Configure PicGo  
+For the SMMS image bed, you only need to configure the token line.
 
-![](https://pic.molunerfinn.com/picgo/docs/create_new_repo.png)  
+![alt text](https://s2.loli.net/2024/12/20/W9KJunjIGvOFzfa.png)
 
-Note the repository name you choose. 
+### 1.1.1. GitHub Image Bed
 
-**3.** Generate a token for PicGo to operate your repository:  
+To activate the GitHub image bed in the plugin, follow these steps:
 
-Visit: https://github.com/settings/tokens  
+**1.** You need to have a GitHub account. Registering for GitHub is self-explanatory.
 
-Then click `Generate new token`.  
+**2.** Create a new repository
 
-![](https://pic.molunerfinn.com/picgo/docs/generate_new_token.png)  
+![](https://s2.loli.net/2024/12/11/znXV8vFiuWbZ3CR.png)  
 
-Check the repo box. Then scroll to the bottom of the page and click the green `Generate token` button to create the token.  
+Remember the name of the repository you created.
 
-![](https://pic.molunerfinn.com/picgo/docs/20180508210435.png)  
+**3.** Generate a token for PicGo to operate your repository:
 
-**Note:** This token will only be displayed once after generation! You need to copy this token and save it elsewhere for future use.  
+Visit: https://github.com/settings/tokens
+Then click `Generate new token`.
 
-![](https://pic.molunerfinn.com/picgo/docs/copy_token.png)  
+![](https://s2.loli.net/2024/12/11/Pqxhwc3o6iRMjBG.png)  
 
-**4.** Configure PicGo  
+Just check the repo box. Then scroll to the bottom of the page and click the green `Generate token` button to generate the token.
 
-*   Open VSCode settings (`Ctrl` + `,` or `Cmd` + `,`), find the plugin's configuration item, and modify the relevant PicGo content.  
-*   The repository name `repo` format is `username/repository`, for example, if I created a repository called `imagesBed`, the repository name I need to set in the plugin settings is `xiaohajiayou/imagesBed`.  
-*   The branch is generally the default `main`.  
-*   The `path` is a subdirectory under the remote image bed root directory, for example, if you need to create a folder called `test` to manage uploaded images, then set the `path` to `test/`.      
-![alt text](images/image-1.png)  
+![](https://s2.loli.net/2024/12/11/eM9luIB7isJVSb2.png)  
 
-With this, the configuration is complete and ready to use. When you upload, you will notice that your repository will also have new images:    
-![alt text](images/image-2.png)  
+**Note:** This token will only be displayed once after generation! You need to copy this token and store it somewhere for future use.
+
+![](https://s2.loli.net/2024/12/11/5zwJ2hIbv8ori6X.png) 
+
+**4.** Configure PicGo
+
+*   Open VSCode settings (`Ctrl` + `,` or `Cmd` + `,`), find the plugin's configuration item, and modify the PicGo-related content.
+*   The repository name repo should be in the format `username/repository`. For example, if I created a repository called `imagesBed`, in the plugin settings, I should set the repository name to `xiaohajiayou/imagesBed`.
+*   The branch is generally the default `main`.
+*   Path is the subdirectory under the remote image bed root directory. For example, if you need to create a folder called `test` to manage uploaded images, then the path should be set to `test/`.
+
+![alt text](https://s2.loli.net/2024/12/11/zJaTKC58s1dW4Z2.png)  
+
+Configuration is complete, and it can be used now. When you upload, you will find that new images will also be added to your repository:
+
+![alt text](https://s2.loli.net/2024/12/11/LV7a1xg6yN8E9f3.png)  
